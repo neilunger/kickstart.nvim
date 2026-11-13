@@ -743,12 +743,12 @@ do
         Lua = {
           format = { enable = false }, -- Disable formatting (formatting is done by stylua)
         },
-        bashls = {
-          settings = {
-            bashIde = { -- Enable all shellcheck rules
-              shellcheckArguments = { '-o', 'all' },
-            },
-          },
+      },
+    },
+    bashls = {
+      settings = {
+        bashIde = { -- Enable all shellcheck rules
+          shellcheckArguments = { '-o', 'all' },
         },
       },
     },
@@ -774,6 +774,7 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'mbake',
     'proselint',
     'ruff',
     'rust_hdl',
@@ -789,6 +790,7 @@ do
     'bash-language-server',
     'jsonlint',
     'markdownlint',
+    'npm-groovy-lint',
     'prettierd',
   })
 
@@ -837,6 +839,7 @@ do
       ['_'] = { 'trim_whitespace', 'trim_newlines' }, -- '_' is any filetype without a formatter
       bash = { 'shfmt' },
       lua = { 'stylua' },
+      makefile = { 'mbake' },
       python = { 'ruff_format', 'ruff_organize_imports' },
       sh = { 'shfmt' },
       systemverilog = { 'verible' },
